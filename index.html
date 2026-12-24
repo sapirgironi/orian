@@ -149,7 +149,13 @@
       <div class="bg-gradient-to-l from-orange-400 via-amber-400 to-rose-400 rounded-3xl p-5 sm:p-6 text-white shadow-md">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-2xl sm:text-3xl font-bold mb-1" id="hero-greeting">שָׁלוֹם! מוּכָנָה לְסִפּוּר חָדָשׁ?</h2>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <h2 class="text-2xl sm:text-3xl font-bold" id="hero-greeting">שָׁלוֹם! מוּכָנָה לְסִפּוּר חָדָשׁ?</h2>
+              <button id="btn-edit-name" type="button" class="text-xs font-bold bg-white/25 hover:bg-white/35 text-white px-3 py-1 rounded-full border border-white/40 transition flex items-center gap-1">
+                <span>✏️</span>
+                <span id="btn-edit-name-label">כתבי את שמך</span>
+              </button>
+            </div>
             <p class="text-white/95 text-sm sm:text-base">קִרְאִי בַּקֶּצֶב שֶׁלָּךְ, לַחֲצִי עַל מִלִּים יְרֻקּוֹת לְפֵרוּשׁ, וְאִם צָרִיךְ יֵשׁ כַּפְתּוֹר רֶמֶז!</p>
           </div>
           <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-3.5 min-w-[180px] text-center">
@@ -244,11 +250,7 @@
             <div id="quiz-feedback" class="hidden rounded-2xl p-3.5 text-sm leading-relaxed"></div>
 
             <!-- Actions -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-              <button id="btn-hint" class="flex items-center gap-1.5 bg-amber-100 text-amber-900 border border-amber-300 px-3.5 py-2 rounded-xl text-sm font-bold hover:bg-amber-200 transition">
-                <span>🔍</span>
-                <span>רמז בטקסט</span>
-              </button>
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
               <button id="btn-next-question" class="hidden bg-gradient-to-l from-orange-500 to-amber-500 text-white px-5 py-2 rounded-xl text-sm font-bold shadow-sm hover:opacity-95 transition">
                 <span>לשאלה הבאה ←</span>
               </button>
@@ -275,28 +277,117 @@
 
     <!-- VIEW 4: PARENTS CORNER -->
     <section id="view-parents" class="hidden space-y-5">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
         <div>
           <h2 class="text-2xl font-bold text-slate-800">פינת הורים 👨‍👩‍👧</h2>
-          <p class="text-sm text-slate-500">תמונת מצב קצרה של ההתקדמות שלה לפי מיומנויות הבנת הנקרא של כיתה ג׳</p>
+          <p class="text-sm text-slate-500" id="parent-subtitle">סקאלת למידה, שיפורים, הצלחות ופירוט טעויות לפי מכשיר</p>
         </div>
         <button id="btn-back-from-parents" class="text-sm font-semibold text-slate-700 bg-white border border-slate-200 px-4 py-2 rounded-xl hover:bg-slate-50 transition">
           חזרה לספרייה →
         </button>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="parent-kpi-cards"></div>
+      <!-- Parent sub-tabs -->
+      <div class="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-slate-100 shadow-sm w-fit" id="parent-tabs">
+        <button data-ptab="overview" class="ptab-btn bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-bold transition">📊 סקאלת למידה וסיכום</button>
+        <button data-ptab="mistakes" class="ptab-btn text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-bold transition">🔍 טעויות וחיזוקים</button>
+        <button data-ptab="successes" class="ptab-btn text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-bold transition">🌟 הצלחות ושיפורים</button>
+      </div>
 
-      <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
-        <h3 class="text-lg font-bold text-slate-800">פירוט לפי סוגי שאלות (כיתה ג׳)</h3>
-        <div id="parent-skills-bars" class="space-y-4"></div>
-        <div id="parent-tip-box" class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-sm text-teal-900 leading-relaxed"></div>
+      <!-- TAB 1: OVERVIEW & LEARNING SCALE -->
+      <div id="ptab-overview" class="space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="parent-kpi-cards"></div>
+
+        <!-- Learning Scale Ladder -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800">🪜 סקאלת הלמידה</h3>
+              <p class="text-xs text-slate-500">מראה באיזה שלב נמצאים עכשיו וכמה התקדמות נשארה לשלב הבא</p>
+            </div>
+            <span id="parent-level-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">שלב 1 מתוך 5</span>
+          </div>
+          <div id="parent-learning-scale" class="space-y-3"></div>
+        </div>
+
+        <!-- Improvement Chart Over Time -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800">📈 גרף שיפור לאורך הסיפורים</h3>
+              <p class="text-xs text-slate-500">אחוז ההצלחה בניסיון הראשון בכל סיפור שהושלם</p>
+            </div>
+            <span id="parent-trend-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-600">ממתין לנתונים</span>
+          </div>
+          <div id="parent-trend-chart" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- Skills breakdown -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
+          <h3 class="text-lg font-bold text-slate-800">פירוט לפי סוגי שאלות (כיתה ג׳)</h3>
+          <div id="parent-skills-bars" class="space-y-4"></div>
+          <div id="parent-tip-box" class="bg-teal-50 border border-teal-200 rounded-2xl p-4 text-sm text-teal-900 leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: MISTAKES & PRACTICE -->
+      <div id="ptab-mistakes" class="hidden space-y-5">
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800">שאלות שכדאי לחזור עליהן</h3>
+              <p class="text-xs text-slate-500">כל טעות מהניסיון הראשון נשמרת כאן עם התשובה שנבחרה והתשובה הנכונה</p>
+            </div>
+            <span id="parent-mistakes-count" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">0</span>
+          </div>
+          <div id="parent-mistakes-list" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800">מילים בהכתבה לחיזוק</h3>
+              <p class="text-xs text-slate-500">מילים שבהן הייתה טעות בחידון פירושים או באימון הכתיבה</p>
+            </div>
+          </div>
+          <div id="parent-dict-mistakes-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SUCCESSES & IMPROVEMENTS -->
+      <div id="ptab-successes" class="hidden space-y-5">
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-800">🚀 שיפורים בסיפורים חוזרים</h3>
+            <p class="text-xs text-slate-500">סיפורים שנקראו שוב והראו קפיצה בציון</p>
+          </div>
+          <div id="parent-improvements-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800">שאלות שנענו נכון בניסיון ראשון</h3>
+              <p class="text-xs text-slate-500">ההצלחות האחרונות בהבנת הנקרא</p>
+            </div>
+            <span id="parent-success-count" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0</span>
+          </div>
+          <div id="parent-success-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 space-y-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-800">מילים בהכתבה שכבר מצוינות בהן</h3>
+            <p class="text-xs text-slate-500">מילים שנפתרו נכון בתרגול ההכתבה</p>
+          </div>
+          <div id="parent-dict-success-list" class="flex flex-wrap gap-2"></div>
+        </div>
       </div>
 
       <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h4 class="font-bold text-slate-800">ניהול התקדמות</h4>
-          <p class="text-xs text-slate-500">ההתקדמות נשמרת אוטומטית על המכשיר הזה.</p>
+          <p class="text-xs text-slate-500">ההתקדמות נשמרת אוטומטית על המכשיר הזה בלבד.</p>
         </div>
         <button id="btn-open-reset-modal" class="bg-rose-50 text-rose-700 border border-rose-200 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-rose-100 transition">
           איפוס נתונים והתחלה מחדש
@@ -385,6 +476,21 @@
       <div class="flex gap-2">
         <button id="btn-confirm-reset" class="flex-1 bg-rose-500 text-white font-bold py-2.5 rounded-xl hover:bg-rose-600 transition">כן, אפסי</button>
         <button id="btn-cancel-reset" class="flex-1 bg-slate-100 text-slate-700 font-bold py-2.5 rounded-xl hover:bg-slate-200 transition">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- USER NAME MODAL -->
+  <div id="name-modal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-xl pop-in border-2 border-orange-200 space-y-4">
+      <div class="text-4xl">🦒</div>
+      <h3 class="text-xl font-bold text-slate-800">מה השם או הכינוי שלך?</h3>
+      <p class="text-xs text-slate-500 leading-relaxed">השם, הכוכבים והמדבקות נשמרים רק במכשיר הזה, כך שלכל אחד יש את הניקוד האישי שלו!</p>
+      <input id="user-name-input" type="text" maxlength="20" placeholder="למשל: אוריין" class="w-full text-center text-xl font-bold border-2 border-orange-200 focus:border-orange-400 rounded-2xl py-2.5 px-4 outline-none" />
+      <div class="flex gap-2">
+        <button id="btn-save-name" type="button" class="flex-1 bg-gradient-to-l from-orange-500 to-amber-500 text-white font-bold py-2.5 rounded-xl hover:opacity-95 transition">שמירה ✓</button>
+        <button id="btn-cancel-name" type="button" class="flex-1 bg-slate-100 text-slate-700 font-bold py-2.5 rounded-xl hover:bg-slate-200 transition">ביטול</button>
       </div>
     </div>
   </div>
@@ -2815,17 +2921,22 @@
     const STORAGE_KEY = 'reading_app_grade3_v1';
 
     let state = {
+      userName: '',
       nikud: true,
       largeFont: false,
       filter: 'all',
       stars: 0,
-      completed: {}, // { storyId: { bestStars: 3, done: true } }
+      completed: {}, // { storyId: { bestStars: 3, done: true, lastPct: 100 } }
       skillStats: {
         locate: { correct: 0, total: 0 },
         cause: { correct: 0, total: 0 },
         vocab: { correct: 0, total: 0 },
         infer: { correct: 0, total: 0 }
-      }
+      },
+      attemptHistory: [], // [{ date, storyId, storyTitle, emoji, score, total, pct, isRepeat, prevPct }]
+      mistakeLog: [],     // [{ date, storyId, storyTitle, skill, q, wrongAnswer, correctAnswer }]
+      successLog: [],     // [{ date, storyId, storyTitle, skill, q, correctAnswer }]
+      dictationStats: {}  // { word: { correct: 0, wrong: 0, def: '', lastResult: 'ok'|'err', lastMode: '' } }
     };
 
     let currentStory = null;
@@ -2843,7 +2954,11 @@
           state = {
             ...state,
             ...parsed,
-            skillStats: { ...state.skillStats, ...(parsed.skillStats || {}) }
+            skillStats: { ...state.skillStats, ...(parsed.skillStats || {}) },
+            attemptHistory: Array.isArray(parsed.attemptHistory) ? parsed.attemptHistory : [],
+            mistakeLog: Array.isArray(parsed.mistakeLog) ? parsed.mistakeLog : [],
+            successLog: Array.isArray(parsed.successLog) ? parsed.successLog : [],
+            dictationStats: (parsed.dictationStats && typeof parsed.dictationStats === 'object') ? parsed.dictationStats : {}
           };
         }
       } catch (e) { /* ignore storage errors in private preview */ }
@@ -2900,9 +3015,23 @@
       });
       document.getElementById('header-stars').textContent = state.stars;
       document.getElementById('app-title').textContent = state.nikud ? 'הַסִּפְרִיָּה שֶׁלִּי' : 'הספרייה שלי';
-      document.getElementById('hero-greeting').textContent = state.nikud
-        ? 'שָׁלוֹם! מוּכָנָה לְסִפּוּר חָדָשׁ?'
-        : 'שלום! מוכנה לסיפור חדש?';
+      const nameTrim = (state.userName || '').trim();
+      const greetEl = document.getElementById('hero-greeting');
+      if (greetEl) {
+        if (nameTrim) {
+          greetEl.textContent = state.nikud
+            ? `שָׁלוֹם ${nameTrim}! מוּכָנִים לְסִפּוּר חָדָשׁ?`
+            : `שלום ${nameTrim}! מוכנים לסיפור חדש?`;
+        } else {
+          greetEl.textContent = state.nikud
+            ? 'שָׁלוֹם! מוּכָנָה לְסִפּוּר חָדָשׁ?'
+            : 'שלום! מוכנה לסיפור חדש?';
+        }
+      }
+      const editNameLabel = document.getElementById('btn-edit-name-label');
+      if (editNameLabel) {
+        editNameLabel.textContent = nameTrim ? 'החליפי שם' : 'כתבי את שמך';
+      }
     }
 
     // =====================================================
@@ -3178,7 +3307,6 @@
       fb.innerHTML = '';
 
       document.getElementById('btn-next-question').classList.add('hidden');
-      document.getElementById('btn-hint').classList.remove('hidden');
 
       const optsContainer = document.getElementById('quiz-options');
       optsContainer.innerHTML = '';
@@ -3205,10 +3333,20 @@
 
       questionAttempts++;
 
+      const todayStr = new Date().toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit' });
       if (selectedIdx === q.answer) {
         if (questionAttempts === 1) {
           sessionCorrectFirstTry++;
           state.skillStats[q.skill].correct++;
+          state.successLog.unshift({
+            date: todayStr,
+            storyId: currentStory.id,
+            storyTitle: currentStory.titlePlain,
+            skill: q.skill,
+            q: q.q,
+            correctAnswer: q.options[q.answer]
+          });
+          if (state.successLog.length > 50) state.successLog.length = 50;
         }
         state.skillStats[q.skill].total++;
         saveState();
@@ -3221,20 +3359,30 @@
         fb.classList.remove('hidden');
 
         highlightHintSentence(q.hintId);
-        document.getElementById('btn-hint').classList.add('hidden');
         nextBtn.textContent = (currentQuestionIdx === currentStory.questions.length - 1)
           ? 'סיימתי את הסיפור! 🎉'
           : 'לשאלה הבאה ←';
         nextBtn.classList.remove('hidden');
       } else {
+        if (questionAttempts === 1) {
+          state.mistakeLog.unshift({
+            date: todayStr,
+            storyId: currentStory.id,
+            storyTitle: currentStory.titlePlain,
+            skill: q.skill,
+            q: q.q,
+            wrongAnswer: q.options[selectedIdx],
+            correctAnswer: q.options[q.answer]
+          });
+          if (state.mistakeLog.length > 50) state.mistakeLog.length = 50;
+          saveState();
+        }
         btnEl.className = 'w-full text-right bg-amber-50 border-2 border-amber-300 text-amber-900 px-4 py-3 rounded-2xl text-base font-medium transition flex items-center gap-3 opacity-80';
         btnEl.disabled = true;
 
         fb.className = 'rounded-2xl p-3.5 text-sm leading-relaxed bg-amber-50 border border-amber-200 text-amber-900 pop-in';
-        fb.innerHTML = `<strong>קרוב מאוד!</strong> הדגשתי לך את המשפט שיעזור לך למצוא את התשובה בטקסט. נסי לקרוא אותו שוב ולבחור תשובה נוספת!`;
+        fb.innerHTML = `<strong>קרוב מאוד!</strong> נסי לחזור לטקסט, לקרוא שוב ולבחור תשובה נוספת!`;
         fb.classList.remove('hidden');
-
-        highlightHintSentence(q.hintId);
       }
     }
 
@@ -3254,10 +3402,32 @@
         state.stars += 1; // bonus star for finishing a new story!
       }
 
+      const sessionPct = totalQ > 0 ? Math.round((sessionCorrectFirstTry / totalQ) * 100) : 0;
+      const prevEntry = state.completed[currentStory.id];
+      const isRepeat = Boolean(prevEntry && prevEntry.done);
+      const prevPct = (prevEntry && typeof prevEntry.lastPct === 'number') ? prevEntry.lastPct : null;
+
       state.completed[currentStory.id] = {
         done: true,
-        bestStars: Math.max(prevBest, earnedStars)
+        bestStars: Math.max(prevBest, earnedStars),
+        lastPct: sessionPct,
+        bestPct: prevEntry && typeof prevEntry.bestPct === 'number' ? Math.max(prevEntry.bestPct, sessionPct) : sessionPct
       };
+
+      state.attemptHistory.push({
+        date: new Date().toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit' }),
+        storyId: currentStory.id,
+        storyTitle: currentStory.titlePlain,
+        emoji: currentStory.emoji,
+        score: sessionCorrectFirstTry,
+        total: totalQ,
+        pct: sessionPct,
+        isRepeat,
+        prevPct
+      });
+      if (state.attemptHistory.length > 40) {
+        state.attemptHistory = state.attemptHistory.slice(-40);
+      }
       saveState();
       updateNikudButtons();
 
@@ -3315,11 +3485,42 @@
     // =====================================================
     // PARENTS CORNER
     // =====================================================
+    let activeParentTab = 'overview';
+
+    function switchParentTab(tab) {
+      activeParentTab = tab;
+      ['overview', 'mistakes', 'successes'].forEach(t => {
+        const panel = document.getElementById('ptab-' + t);
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.ptab-btn').forEach(btn => {
+        const isActive = btn.dataset.ptab === tab;
+        btn.className = isActive
+          ? 'ptab-btn bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-bold transition'
+          : 'ptab-btn text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-bold transition';
+      });
+    }
+
+    function escapeHtmlParent(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     function renderParents() {
       const doneCount = Object.keys(state.completed).length;
       const totalAns = Object.values(state.skillStats).reduce((a, b) => a + b.total, 0);
       const totalFirst = Object.values(state.skillStats).reduce((a, b) => a + b.correct, 0);
       const accuracy = totalAns > 0 ? Math.round((totalFirst / totalAns) * 100) : 0;
+
+      const sub = document.getElementById('parent-subtitle');
+      if (sub) {
+        sub.textContent = state.userName
+          ? `מעקב אישי עבור ${state.userName} · נשמר רק במכשיר הזה`
+          : 'סקאלת למידה, שיפורים, הצלחות ופירוט טעויות לפי מכשיר';
+      }
 
       document.getElementById('parent-kpi-cards').innerHTML = `
         <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm text-center">
@@ -3340,6 +3541,110 @@
         </div>
       `;
 
+      // Learning Scale Ladder (5 stages)
+      const levels = [
+        { num: 1, title: 'התחלה נעימה', emoji: '🌱', desc: 'מתחילות לקרוא סיפורים קצרים ולגלות מילים חדשות', minDone: 0, minAcc: 0 },
+        { num: 2, title: 'קוראת סקרנית', emoji: '📖', desc: 'לפחות 3 סיפורים עם הבנה טובה של מידע בסיסי', minDone: 3, minAcc: 40 },
+        { num: 3, title: 'מבינה לעומק', emoji: '💡', desc: 'לפחות 8 סיפורים ו־60% דיוק בניסיון ראשון', minDone: 8, minAcc: 60 },
+        { num: 4, title: 'אלופת ההבנה', emoji: '🚀', desc: 'לפחות 15 סיפורים ו־75% דיוק בניסיון ראשון', minDone: 15, minAcc: 75 },
+        { num: 5, title: 'מלכת הקריאה', emoji: '👑', desc: 'לפחות 20 סיפורים ו־85% דיוק בניסיון ראשון', minDone: 20, minAcc: 85 }
+      ];
+      let currentLevel = 1;
+      levels.forEach(lvl => {
+        if (doneCount >= lvl.minDone && (totalAns === 0 ? lvl.minAcc === 0 : accuracy >= lvl.minAcc)) {
+          currentLevel = lvl.num;
+        }
+      });
+
+      const levelBadge = document.getElementById('parent-level-badge');
+      if (levelBadge) {
+        levelBadge.textContent = `שלב ${currentLevel} מתוך 5`;
+      }
+      const scaleDiv = document.getElementById('parent-learning-scale');
+      scaleDiv.innerHTML = levels.map(lvl => {
+        const isCurrent = lvl.num === currentLevel;
+        const isDone = lvl.num < currentLevel;
+        const boxCls = isCurrent
+          ? 'bg-indigo-50 border-2 border-indigo-400 shadow-sm'
+          : isDone
+            ? 'bg-emerald-50 border border-emerald-200'
+            : 'bg-slate-50 border border-slate-100 opacity-75';
+        const statusTxt = isCurrent ? 'את כאן עכשיו' : isDone ? 'הושלם ✓' : `יעד: ${lvl.minDone} סיפורים · ${lvl.minAcc}%`;
+        const statusCls = isCurrent ? 'text-indigo-700 font-bold' : isDone ? 'text-emerald-700 font-bold' : 'text-slate-400';
+        return `
+          <div class="flex items-center gap-3 rounded-2xl p-3 ${boxCls}">
+            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-xl shadow-sm shrink-0">${lvl.emoji}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="font-bold text-slate-800 text-sm">שלב ${lvl.num}: ${lvl.title}</span>
+                <span class="text-xs ${statusCls}">${statusTxt}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">${lvl.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Improvement Trend Chart Over Time
+      const hist = state.attemptHistory || [];
+      const trendBadge = document.getElementById('parent-trend-badge');
+      const chartDiv = document.getElementById('parent-trend-chart');
+
+      if (hist.length === 0) {
+        trendBadge.textContent = 'ממתין לסיפור הראשון';
+        trendBadge.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-600';
+        chartDiv.innerHTML = `<div class="text-center py-6 bg-slate-50 rounded-2xl text-sm text-slate-500">ברגע שיושלם סיפור ראשון יופיע כאן גרף עמודות שמראה את השיפור מסיפור לסיפור 📈</div>`;
+      } else {
+        const recent = hist.slice(-12);
+        if (hist.length >= 2) {
+          const mid = Math.floor(hist.length / 2);
+          const firstAvg = Math.round(hist.slice(0, mid).reduce((s, h) => s + h.pct, 0) / mid);
+          const lastAvg = Math.round(hist.slice(mid).reduce((s, h) => s + h.pct, 0) / (hist.length - mid));
+          const diff = lastAvg - firstAvg;
+          if (diff > 0) {
+            trendBadge.textContent = `שיפור של +${diff}%! 📈`;
+            trendBadge.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
+          } else if (diff === 0) {
+            trendBadge.textContent = `יציבות (${lastAvg}%) ✨`;
+            trendBadge.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200';
+          } else {
+            trendBadge.textContent = `מגמה: ${diff}% · כדאי לתרגל יחד`;
+            trendBadge.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200';
+          }
+        } else {
+          trendBadge.textContent = `התחלה: ${hist[0].pct}%`;
+          trendBadge.className = 'text-xs font-bold px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700';
+        }
+
+        const barsHtml = recent.map((h) => {
+          const barColor = h.pct >= 80 ? 'bg-emerald-500' : h.pct >= 60 ? 'bg-amber-400' : 'bg-rose-400';
+          const upMark = (h.isRepeat && h.prevPct !== null && h.pct > h.prevPct)
+            ? `<span class="text-[10px] font-bold text-emerald-700">▲</span>`
+            : '';
+          return `
+            <div class="flex flex-col items-center gap-1 min-w-[46px] flex-1">
+              <div class="text-[11px] font-bold text-slate-700 flex items-center gap-0.5">${h.pct}%${upMark}</div>
+              <div class="w-full max-w-[36px] h-28 bg-slate-100 rounded-xl flex items-end overflow-hidden p-0.5">
+                <div class="${barColor} w-full rounded-lg transition-all duration-500" style="height:${Math.max(8, h.pct)}%"></div>
+              </div>
+              <div class="text-base leading-none">${h.emoji || '📘'}</div>
+              <div class="text-[10px] text-slate-400 truncate max-w-[52px]" title="${escapeHtmlParent(h.storyTitle)}">${escapeHtmlParent(h.date || '')}</div>
+            </div>
+          `;
+        }).join('');
+
+        chartDiv.innerHTML = `
+          <div class="flex items-end gap-2 pt-2 pb-1 px-1" dir="ltr">${barsHtml}</div>
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-3 text-[11px] text-slate-500">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> 80% ומעלה (מעולה)</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> 60%–79% (בדרך לשם)</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span> פחות מ־60% (לחזק יחד)</span>
+            <span class="flex items-center gap-1"><span class="text-emerald-700 font-bold">▲</span> שיפור בקריאה חוזרת</span>
+          </div>
+        `;
+      }
+
+      // Skill bars
       const barsDiv = document.getElementById('parent-skills-bars');
       barsDiv.innerHTML = '';
       let weakestSkill = null;
@@ -3375,6 +3680,102 @@
       } else {
         tipBox.innerHTML = '<strong>עבודה נפלאה!</strong> היא מפגינה הבנה חזקה במיומנויות כיתה ג׳. כשתרגישו בנוח, נסו לכבות את כפתור הניקוד בסיפור שהיא כבר מכירה ולראות כמה שוטף היא קוראת!';
       }
+
+      // TAB 2: MISTAKES & DICTATION PRACTICE
+      const mistakes = state.mistakeLog || [];
+      document.getElementById('parent-mistakes-count').textContent = `${mistakes.length} טעויות`;
+      const mList = document.getElementById('parent-mistakes-list');
+      if (mistakes.length === 0) {
+        mList.innerHTML = `<div class="text-center py-6 bg-emerald-50 rounded-2xl text-sm text-emerald-800">אין טעויות רשומות עדיין 🎉 כל טעות מהניסיון הראשון תופיע כאן אוטומטית כדי שתדעו מה לחזק.</div>`;
+      } else {
+        mList.innerHTML = mistakes.map(m => {
+          const sk = SKILLS[m.skill] || { label: m.skill, color: 'bg-slate-100 text-slate-700' };
+          return `
+            <div class="border border-amber-200 bg-amber-50/50 rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-700">📘 ${escapeHtmlParent(m.storyTitle)}</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${sk.color}">${sk.label}</span>
+                  <span class="text-[11px] text-slate-400">${escapeHtmlParent(m.date || '')}</span>
+                </div>
+              </div>
+              <div class="font-bold text-slate-800 text-sm">${escapeHtmlParent(m.q)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="bg-rose-50 border border-rose-200 text-rose-800 rounded-xl px-3 py-2">
+                  <span class="font-bold">בחרה:</span> ${escapeHtmlParent(m.wrongAnswer)}
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl px-3 py-2">
+                  <span class="font-bold">נכון:</span> ${escapeHtmlParent(m.correctAnswer)}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const dictEntries = Object.entries(state.dictationStats || {});
+      const dictErrs = dictEntries.filter(([, v]) => v.wrong > 0).sort((a, b) => b[1].wrong - a[1].wrong);
+      const dmList = document.getElementById('parent-dict-mistakes-list');
+      if (dictErrs.length === 0) {
+        dmList.innerHTML = `<div class="text-center py-4 bg-slate-50 rounded-2xl text-sm text-slate-500">אין מילים עם טעויות בהכתבה עדיין.</div>`;
+      } else {
+        dmList.innerHTML = dictErrs.map(([w, v]) => `
+          <div class="flex items-center justify-between gap-3 bg-rose-50/60 border border-rose-200 rounded-2xl px-4 py-2.5">
+            <div>
+              <span class="font-bold text-slate-800">${escapeHtmlParent(w)}</span>
+              <span class="text-xs text-slate-500 mr-2">${escapeHtmlParent(v.def || '')}</span>
+            </div>
+            <span class="text-xs font-bold text-rose-700 shrink-0">${v.wrong} טעויות · ${v.correct} נכון</span>
+          </div>
+        `).join('');
+      }
+
+      // TAB 3: SUCCESSES & IMPROVEMENTS
+      const improvements = (state.attemptHistory || []).filter(h => h.isRepeat && h.prevPct !== null && h.pct > h.prevPct).reverse();
+      const impList = document.getElementById('parent-improvements-list');
+      if (improvements.length === 0) {
+        impList.innerHTML = `<div class="text-center py-4 bg-slate-50 rounded-2xl text-sm text-slate-500">כשהיא תחזור על סיפור ותקבל ציון גבוה יותר מבעבר, הקפיצה תופיע כאן!</div>`;
+      } else {
+        impList.innerHTML = improvements.map(h => `
+          <div class="flex items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3">
+            <div class="font-bold text-slate-800 text-sm">${h.emoji || '📘'} ${escapeHtmlParent(h.storyTitle)}</div>
+            <div class="text-xs font-bold text-emerald-800" dir="ltr">${h.prevPct}% → ${h.pct}% (+${h.pct - h.prevPct}%) 🚀</div>
+          </div>
+        `).join('');
+      }
+
+      const successes = state.successLog || [];
+      document.getElementById('parent-success-count').textContent = `${successes.length} הצלחות`;
+      const sList = document.getElementById('parent-success-list');
+      if (successes.length === 0) {
+        sList.innerHTML = `<div class="text-center py-6 bg-slate-50 rounded-2xl text-sm text-slate-500">שאלות שנענות נכון בניסיון הראשון יופיעו כאן.</div>`;
+      } else {
+        sList.innerHTML = successes.slice(0, 20).map(s => {
+          const sk = SKILLS[s.skill] || { label: s.skill, color: 'bg-slate-100 text-slate-700' };
+          return `
+            <div class="border border-emerald-200 bg-emerald-50/40 rounded-2xl p-3.5 space-y-1">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-700">✅ ${escapeHtmlParent(s.storyTitle)}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${sk.color}">${sk.label}</span>
+              </div>
+              <div class="text-sm font-medium text-slate-800">${escapeHtmlParent(s.q)}</div>
+              <div class="text-xs text-emerald-800"><span class="font-bold">תשובה:</span> ${escapeHtmlParent(s.correctAnswer)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const dictOk = dictEntries.filter(([, v]) => v.correct > 0 && v.lastResult === 'ok');
+      const dsList = document.getElementById('parent-dict-success-list');
+      if (dictOk.length === 0) {
+        dsList.innerHTML = `<span class="text-sm text-slate-500">עדיין לא נרשמו מילים שנענו נכון בהכתבה.</span>`;
+      } else {
+        dsList.innerHTML = dictOk.map(([w, v]) => `
+          <span class="bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold px-3 py-1.5 rounded-full">✓ ${escapeHtmlParent(w)} (${v.correct})</span>
+        `).join('');
+      }
+
+      switchParentTab(activeParentTab);
     }
 
     // =====================================================
@@ -3552,9 +3953,22 @@
               fb.classList.remove('hidden');
               document.getElementById('btn-dict-match-next').classList.remove('hidden');
               state.stars += 1;
+              const ds = state.dictationStats[item.word] || { correct: 0, wrong: 0, def: item.def, lastResult: 'ok', lastMode: 'פירושים' };
+              ds.correct += 1;
+              ds.def = item.def;
+              ds.lastResult = 'ok';
+              ds.lastMode = 'פירושים';
+              state.dictationStats[item.word] = ds;
               saveState();
               updateNikudButtons();
             } else {
+              const ds = state.dictationStats[item.word] || { correct: 0, wrong: 0, def: item.def, lastResult: 'err', lastMode: 'פירושים' };
+              ds.wrong += 1;
+              ds.def = item.def;
+              ds.lastResult = 'err';
+              ds.lastMode = 'פירושים';
+              state.dictationStats[item.word] = ds;
+              saveState();
               btn.className = 'w-full text-right bg-amber-50 border-2 border-amber-300 text-amber-900 px-4 py-3 rounded-2xl text-base font-medium opacity-75';
               fb.className = 'rounded-2xl p-3 text-sm font-bold bg-amber-50 text-amber-800 pop-in';
               fb.textContent = 'קרוב! נסי תשובה אחרת.';
@@ -3599,9 +4013,22 @@
             fb.classList.remove('hidden');
             document.getElementById('btn-spell-next').classList.remove('hidden');
             state.stars += 1;
+            const ds = state.dictationStats[item.word] || { correct: 0, wrong: 0, def: item.def, lastResult: 'ok', lastMode: 'כתיבה' };
+            ds.correct += 1;
+            ds.def = item.def;
+            ds.lastResult = 'ok';
+            ds.lastMode = 'כתיבה';
+            state.dictationStats[item.word] = ds;
             saveState();
             updateNikudButtons();
           } else {
+            const ds = state.dictationStats[item.word] || { correct: 0, wrong: 0, def: item.def, lastResult: 'err', lastMode: 'כתיבה' };
+            ds.wrong += 1;
+            ds.def = item.def;
+            ds.lastResult = 'err';
+            ds.lastMode = 'כתיבה';
+            state.dictationStats[item.word] = ds;
+            saveState();
             fb.className = 'rounded-2xl p-3 text-sm font-bold bg-amber-50 text-amber-900 pop-in';
             fb.textContent = `כמעט! בדקי את האותיות ונסי שוב. (אפשר גם ללחוץ על "רמז")`;
             fb.classList.remove('hidden');
@@ -3624,6 +4051,31 @@
     document.addEventListener('DOMContentLoaded', () => {
       loadState();
       renderHome();
+
+      // Personal name modal (saved strictly per device)
+      const openNameModal = () => {
+        const inp = document.getElementById('user-name-input');
+        inp.value = state.userName || '';
+        document.getElementById('name-modal').classList.remove('hidden');
+        setTimeout(() => inp.focus(), 80);
+      };
+      const closeNameModal = () => document.getElementById('name-modal').classList.add('hidden');
+      const saveUserName = () => {
+        state.userName = document.getElementById('user-name-input').value.trim().slice(0, 20);
+        saveState();
+        updateNikudButtons();
+        closeNameModal();
+        showToast(state.userName ? `היי ${state.userName}! ההתקדמות שלך נשמרת רק במכשיר הזה 🌟` : 'השם הוסר');
+      };
+      document.getElementById('btn-edit-name').addEventListener('click', openNameModal);
+      document.getElementById('btn-cancel-name').addEventListener('click', closeNameModal);
+      document.getElementById('btn-save-name').addEventListener('click', saveUserName);
+      document.getElementById('user-name-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') saveUserName();
+      });
+      document.getElementById('name-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'name-modal') closeNameModal();
+      });
 
       // Navigation
       document.getElementById('btn-home-logo').addEventListener('click', () => {
@@ -3670,6 +4122,9 @@
         renderHome();
         switchView('view-home');
       });
+      document.querySelectorAll('.ptab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchParentTab(btn.dataset.ptab));
+      });
       document.getElementById('btn-parents').addEventListener('click', () => {
         renderParents();
         switchView('view-parents');
@@ -3715,18 +4170,6 @@
       // Read aloud
       document.getElementById('btn-read-aloud').addEventListener('click', toggleReadAloud);
 
-      // Hint button
-      document.getElementById('btn-hint').addEventListener('click', () => {
-        if (!currentStory) return;
-        sessionHintsUsed++;
-        const q = currentStory.questions[currentQuestionIdx];
-        highlightHintSentence(q.hintId);
-        const fb = document.getElementById('quiz-feedback');
-        fb.className = 'rounded-2xl p-3.5 text-sm leading-relaxed bg-amber-50 border border-amber-200 text-amber-900 pop-in';
-        fb.innerHTML = '<strong>הנה הרמז שלך!</strong> הסתכלי על המשפט המודגש בצהוב בסיפור — התשובה מסתתרת ממש שם.';
-        fb.classList.remove('hidden');
-      });
-
       // Next question button
       document.getElementById('btn-next-question').addEventListener('click', () => {
         if (currentQuestionIdx < currentStory.questions.length - 1) {
@@ -3767,6 +4210,7 @@
       });
       document.getElementById('btn-confirm-reset').addEventListener('click', () => {
         state = {
+          userName: state.userName || '',
           nikud: true,
           largeFont: false,
           filter: 'all',
@@ -3777,7 +4221,11 @@
             cause: { correct: 0, total: 0 },
             vocab: { correct: 0, total: 0 },
             infer: { correct: 0, total: 0 }
-          }
+          },
+          attemptHistory: [],
+          mistakeLog: [],
+          successLog: [],
+          dictationStats: {}
         };
         saveState();
         document.getElementById('reset-modal').classList.add('hidden');
